@@ -1,373 +1,112 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f5faf4">
-<meta name="description" content="MealGen AI - Trouve des recettes avec les ingrédients de ton frigo.">
-<title>MealGen AI - Your smart kitchen</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101812">
+<title>MealGen AI — Cook smarter</title>
+<meta name="description" content="Discover recipes, plan your week and organize your groceries with MealGen AI.">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root {
-  --green:#237a50;
-  --dark:#174b35;
-  --light:#eaf5ec;
-  --bg:#f7faf6;
-  --text:#203329;
-  --muted:#718176;
-  --white:#fff;
-}
-* {box-sizing:border-box}
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-serif;
-}
-header {
-  background:white;
-  border-bottom:1px solid #e5eee6;
-  padding:17px 6%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-}
-.logo {font-size:23px;font-weight:800;color:var(--dark)}
-.logo span {color:#58a978}
-select,button {font:inherit}
-select {
-  padding:10px;border:1px solid #dce8dd;
-  border-radius:10px;background:white;color:var(--text)
-}
-.hero {
-  text-align:center;
-  padding:65px 20px 35px;
-  background:linear-gradient(140deg,#e8f5e9,#f8fbf6);
-}
-.hero h1 {font-size:clamp(30px,5vw,48px);margin:0 0 15px}
-.hero h1 span {color:var(--green)}
-.hero p {color:var(--muted);font-size:16px;line-height:1.6}
-main {max-width:1050px;margin:35px auto;padding:0 20px}
-.panel {
-  background:white;padding:25px;border-radius:18px;
-  border:1px solid #e7eee7;margin-bottom:25px;
-}
-h2 {font-size:21px;margin:0 0 8px}
-.subtitle {color:var(--muted);font-size:14px}
-.ingredients {
-  display:flex;flex-wrap:wrap;gap:10px;margin:20px 0;
-}
-.ingredient {
-  padding:10px 15px;border:1px solid #dce9de;
-  border-radius:30px;background:white;cursor:pointer;
-  color:var(--text);
-}
-.ingredient.active {
-  background:var(--light);border-color:var(--green);
-  color:var(--dark);font-weight:bold;
-}
-.actions {display:flex;flex-wrap:wrap;gap:10px}
-.primary {
-  background:var(--green);color:white;border:0;
-  padding:13px 20px;border-radius:11px;
-  cursor:pointer;font-weight:bold;
-}
-.secondary {
-  background:#edf4ee;color:var(--dark);border:0;
-  padding:13px 20px;border-radius:11px;cursor:pointer;
-}
-.filters {display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.filters select {flex:1;min-width:145px}
-.results-head {
-  display:flex;justify-content:space-between;
-  align-items:center;gap:10px;margin-bottom:17px;
-}
-.grid {
-  display:grid;grid-template-columns:repeat(3,1fr);gap:17px;
-}
-.recipe {
-  background:white;border:1px solid #e6eee6;
-  border-radius:16px;overflow:hidden;
-}
-.food {
-  height:125px;background:#edf5ed;
-  display:grid;place-items:center;font-size:57px;
-}
-.recipe-content {padding:17px}
-.recipe h3 {margin:0 0 9px;font-size:17px}
-.recipe p {font-size:13px;color:var(--muted);line-height:1.5}
-.meta {font-size:12px;color:var(--green);margin:12px 0}
-.recipe-actions {display:flex;gap:8px}
-.recipe-actions button {flex:1}
-.favorite {font-size:18px}
-.empty {
-  text-align:center;padding:35px;color:var(--muted);
-  background:white;border-radius:15px;
-}
-footer {text-align:center;padding:35px;color:var(--muted);font-size:13px}
-.modal {
-  display:none;position:fixed;inset:0;background:#0008;
-  align-items:center;justify-content:center;padding:18px;z-index:5;
-}
-.modal.show {display:flex}
-.modal-box {
-  background:white;border-radius:18px;padding:25px;
-  max-width:500px;width:100%;max-height:85vh;overflow:auto;
-}
-.modal-box li {margin:10px 0;line-height:1.5}
-@media(max-width:750px) {
-  .grid {grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:480px) {
-  .grid {grid-template-columns:1fr}
-  .hero {padding-top:45px}
-  .panel {padding:18px}
-  header {padding:14px 5%}
-}
+:root{--bg:#0d130f;--panel:#151e18;--panel2:#1b2820;--line:#29372d;--green:#a7e2a2;--green2:#70c77b;--text:#f2f5ef;--muted:#a2afa3;--gold:#e9c98a;--danger:#ff8b8b;--radius:22px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#24402b 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.wrap{max-width:1180px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;z-index:5;background:#0d130feF;backdrop-filter:blur(16px);border-bottom:1px solid #29372d}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:11px;font-weight:850;font-size:20px;letter-spacing:-.7px}.logo{width:39px;height:39px;border-radius:13px;background:linear-gradient(145deg,#b7efac,#4b9e62);display:grid;place-items:center;color:#102016;font-size:22px}
+.navright{display:flex;align-items:center;gap:10px}.select,.ghost,.primary,.iconbtn{border:1px solid var(--line);border-radius:13px;padding:10px 13px;background:var(--panel);color:var(--text)}.primary{background:var(--green);color:#102016;font-weight:800;border-color:transparent}.primary:hover{background:#c2f0b8}.ghost:hover,.select:hover{border-color:#6c9872}.small{font-size:12px;color:var(--muted)}
+.hero{padding:55px 0 34px;display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center}.eyebrow{color:var(--green);font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:11px}.hero h1{font-size:clamp(38px,6vw,66px);line-height:1.02;letter-spacing:-3px;margin:13px 0 18px;max-width:680px}.hero h1 span{color:var(--green)}.hero p{color:var(--muted);max-width:560px;font-size:17px}.hero-card{min-height:290px;border:1px solid #3b5740;border-radius:30px;padding:25px;background:linear-gradient(145deg,#263d2b,#17241b 70%);position:relative;overflow:hidden}.hero-card:after{content:"🥑";font-size:160px;position:absolute;right:4px;bottom:-22px;filter:drop-shadow(0 15px 20px #0008);transform:rotate(-13deg)}.hero-card .tag{display:inline-block;background:#d9f4d322;border:1px solid #b7efac55;color:#d9f4d3;border-radius:99px;padding:7px 11px;font-size:12px}.hero-card h2{font-size:28px;max-width:220px;line-height:1.1;margin:18px 0 8px}.hero-card p{font-size:13px;max-width:200px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 34px}.stat{background:#121b15;border:1px solid var(--line);border-radius:17px;padding:15px}.stat b{display:block;font-size:21px;color:var(--green)}.stat span{font-size:12px;color:var(--muted)}
+.tabs{display:flex;gap:8px;overflow:auto;padding:5px 0 17px}.tab{white-space:nowrap;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:99px;padding:10px 16px}.tab.active{background:#b4e9a51c;border-color:#76b879;color:var(--green)}
+.section{padding:18px 0 45px}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:18px}.sectionhead h2{font-size:26px;letter-spacing:-.8px;margin:0}.sectionhead p{color:var(--muted);margin:4px 0 0}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:17px}.field{background:#101812;border:1px solid var(--line);border-radius:13px;padding:11px 13px;color:var(--text);min-width:0}.tools .field{flex:1;min-width:180px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.recipe{border:1px solid var(--line);background:linear-gradient(180deg,#1a261e,#131b16);border-radius:20px;overflow:hidden;transition:.2s}.recipe:hover{transform:translateY(-3px);border-color:#5a805f}.food{height:155px;display:grid;place-items:center;font-size:68px;background:radial-gradient(circle at 50% 45%,#425b3c,#1b2b20 68%)}.recipebody{padding:16px}.recipebody h3{margin:0 0 7px;font-size:18px}.recipebody p{margin:0;color:var(--muted);font-size:13px;min-height:40px}.meta{display:flex;gap:12px;color:#c0cbbf;font-size:12px;margin:13px 0}.actions{display:flex;gap:8px}.actions button{flex:1;padding:9px;border-radius:11px}.fav{background:#29372d;color:var(--green)}.details{background:#26382b;color:var(--text)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:12px 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:15px}.stack{display:flex;flex-direction:column;gap:10px}.row{display:flex;gap:9px;align-items:center}.row>*{min-width:0}.row .field{flex:1}.listitem{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.listitem:last-child{border:0}.muted{color:var(--muted)}.hidden{display:none!important}.notice{padding:12px 14px;border-radius:13px;background:#a7e2a21a;border:1px solid #a7e2a244;color:#d7f0d2;margin:12px 0}.error{background:#ff8b8b18;border-color:#ff8b8b55;color:#ffc1c1}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:12px}.modalback{position:fixed;inset:0;background:#000a;z-index:20;display:grid;place-items:center;padding:18px}.modal{width:min(480px,100%);background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:23px}.modal h2{margin-top:0}.modal input{width:100%;margin:7px 0 12px}.modal .actions{margin-top:12px}.badge{display:inline-block;border:1px solid #55775a;color:var(--green);border-radius:99px;padding:4px 9px;font-size:11px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:35px}.hero-card{min-height:220px}.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:11px}.nav{height:66px}.brand{font-size:17px}.hide-mobile{display:none}}
+@media(max-width:520px){.wrap{padding:0 15px}.grid{grid-template-columns:1fr}.food{height:145px}.hero h1{letter-spacing:-2px}.sectionhead h2{font-size:23px}.stats{grid-template-columns:repeat(3,1fr)}.stat b{font-size:18px}.select{max-width:135px}}
 </style>
 </head>
 <body>
-
-<header>
-  <div class="logo">🥗 MealGen <span>AI</span></div>
-  <select id="language" aria-label="Language">
-    <option value="fr">🇫🇷 Français</option>
-    <option value="en">🇬🇧 English</option>
-    <option value="es">🇪🇸 Español</option>
-  </select>
-</header>
-
+<header><div class="wrap nav">
+ <div class="brand"><div class="logo">✳</div><span>MealGen <span style="color:var(--green)">AI</span></span></div>
+ <div class="navright"><select id="language" class="select" aria-label="Language"></select><button class="ghost" id="accountBtn">Sign in</button></div>
+</div></header>
+<main class="wrap">
 <section class="hero">
-  <h1 id="heroTitle">Ton frigo devient <span>ton chef personnel</span></h1>
-  <p id="heroText">Sélectionne tes ingrédients et découvre ce que tu peux cuisiner.</p>
+ <div><div class="eyebrow" id="eyebrow">YOUR SMART KITCHEN</div><h1 id="heroTitle">Cook better.<br><span>Waste less.</span></h1><p id="heroText">Turn the ingredients you already have into delicious ideas. Plan your week and keep your kitchen organized.</p><div class="row" style="margin-top:22px"><button class="primary" id="exploreBtn">Explore recipes ↗</button><span class="small">Free to start · No credit card</span></div></div>
+ <div class="hero-card"><span class="tag" id="heroTag">SMART RECIPE DISCOVERY</span><h2 id="heroCardTitle">Good food starts here.</h2><p id="heroCardText">Simple ingredients. Inspiring meals. Less waste.</p></div>
 </section>
-
-<main>
-  <section class="panel">
-    <h2 id="ingredientTitle">🥑 Quels ingrédients as-tu ?</h2>
-    <p class="subtitle" id="ingredientSub">Sélectionne les ingrédients disponibles chez toi.</p>
-    <div class="ingredients" id="ingredients"></div>
-    <div class="actions">
-      <button class="primary" id="searchBtn">✨ Trouver mes recettes</button>
-      <button class="secondary" id="resetBtn">Réinitialiser</button>
-    </div>
-    <div class="filters">
-      <select id="diet">
-        <option value="all">Tous les régimes</option>
-        <option value="vegetarian">Végétarien</option>
-        <option value="vegan">Vegan</option>
-      </select>
-      <select id="sort">
-        <option value="match">Meilleure correspondance</option>
-        <option value="time">Plus rapide</option>
-      </select>
-    </div>
-  </section>
-
-  <div class="results-head">
-    <h2 id="resultsTitle">🍽️ Recettes pour toi</h2>
-    <button class="secondary" id="favoritesBtn">♡ Favoris</button>
-  </div>
-  <div class="grid" id="results"></div>
+<div class="stats"><div class="stat"><b>40</b><span id="statLang">Languages available</span></div><div class="stat"><b>3</b><span id="statTools">Kitchen tools</span></div><div class="stat"><b>0 €</b><span id="statCost">Starting cost</span></div></div>
+<nav class="tabs" aria-label="Main navigation"><button class="tab active" data-tab="recipes" id="tabRecipes">Discover</button><button class="tab" data-tab="planner" id="tabPlanner">Meal planner</button><button class="tab" data-tab="shopping" id="tabShopping">Shopping list</button><button class="tab" data-tab="favorites" id="tabFavorites">Favorites</button></nav>
+<section id="recipesView" class="section">
+ <div class="sectionhead"><div><h2 id="recipesTitle">Find your next favorite</h2><p id="recipesSubtitle">Recipes for real life, made with what you have.</p></div><span class="badge" id="recipeCount">9 recipes</span></div>
+ <div class="tools"><input class="field" id="search" placeholder="Search recipes or ingredients…"><select class="field" id="diet"><option value="all">All diets</option><option value="vegetarian">Vegetarian</option><option value="vegan">Vegan</option></select><select class="field" id="sort"><option value="match">Best match</option><option value="time">Quickest first</option></select></div>
+ <div id="recipeGrid" class="grid"></div>
+</section>
+<section id="plannerView" class="section hidden">
+ <div class="sectionhead"><div><h2 id="plannerTitle">Your weekly plan</h2><p id="plannerSubtitle">Build a week that works for you.</p></div><button class="primary" id="savePlan">Save plan</button></div>
+ <div class="panel"><div class="small" id="weekLabel">WEEK STARTING</div><input class="field" type="date" id="weekStart"><div id="planDays" class="two" style="margin-top:15px"></div><div id="planStatus" class="small"></div></div>
+</section>
+<section id="shoppingView" class="section hidden">
+ <div class="sectionhead"><div><h2 id="shoppingTitle">Shopping list</h2><p id="shoppingSubtitle">Everything you need, all in one place.</p></div><button class="primary" id="saveShopping">Save list</button></div>
+ <div class="panel"><div class="row"><input id="newItem" class="field" placeholder="Add an ingredient…"><button id="addItem" class="primary">Add</button></div><div id="shoppingItems" style="margin-top:12px"></div><div id="shoppingStatus" class="small"></div></div>
+</section>
+<section id="favoritesView" class="section hidden"><div class="sectionhead"><div><h2 id="favoritesTitle">Your favorites</h2><p id="favoritesSubtitle">Your saved inspiration.</p></div></div><div id="favoriteGrid" class="grid"></div></section>
 </main>
-
-<div class="modal" id="modal">
-  <div class="modal-box">
-    <button class="secondary" id="closeModal">✕</button>
-    <div id="modalContent"></div>
-  </div>
-</div>
-
-<footer>MealGen AI · Cook smarter, waste less 🌱</footer>
-
+<footer><div class="wrap">© 2026 MealGen AI · Made for everyday cooking. <span style="float:right">Free starter experience</span></div></footer>
+<div id="modalRoot"></div>
 <script>
+/* Add your Supabase project URL and Publishable key below. Never put a Secret key here. */
+const SUPABASE_URL = "https://YOUR_PROJECT_ID.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
+const hasConfig = !SUPABASE_URL.includes("YOUR_PROJECT") && !SUPABASE_PUBLISHABLE_KEY.includes("YOUR_SUPABASE");
+const db = hasConfig && window.supabase ? window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY) : null;
+
+const languages = [
+["ar","العربية"],["am","አማርኛ"],["bn","বাংলা"],["zh-CN","中文（简体）"],["zh-TW","中文（繁體）"],["cs","Čeština"],["da","Dansk"],["de","Deutsch"],["el","Ελληνικά"],["en","English"],["es","Español"],["fa","فارسی"],["fi","Suomi"],["fil","Filipino"],["fr","Français"],["ha","Hausa"],["he","עברית"],["hi","हिन्दी"],["hu","Magyar"],["id","Bahasa Indonesia"],["it","Italiano"],["ja","日本語"],["ko","한국어"],["ms","Bahasa Melayu"],["mr","मराठी"],["nl","Nederlands"],["no","Norsk"],["pl","Polski"],["pt","Português"],["ro","Română"],["ru","Русский"],["sv","Svenska"],["sw","Kiswahili"],["ta","தமிழ்"],["th","ไทย"],["tr","Türkçe"],["uk","Українська"],["ur","اردو"],["vi","Tiếng Việt"],["yo","Yorùbá"]
+];
 const translations = {
-fr:{
-hero:"Ton frigo devient <span>ton chef personnel</span>",
-intro:"Sélectionne tes ingrédients et découvre ce que tu peux cuisiner.",
-ingredient:"🥑 Quels ingrédients as-tu ?",
-sub:"Sélectionne les ingrédients disponibles chez toi.",
-search:"✨ Trouver mes recettes",reset:"Réinitialiser",
-results:"🍽️ Recettes pour toi",favorites:"♡ Favoris",
-all:"Tous les régimes",veg:"Végétarien",vegan:"Vegan",
-match:"Meilleure correspondance",time:"Plus rapide",
-cook:" min · cuisson",details:"Voir la recette",
-empty:"Aucune recette trouvée. Essaie d'autres ingrédients !",
-ingredients:"Ingrédients",steps:"Préparation",close:"Fermer",
-saved:"Enregistré dans tes favoris",removed:"Retiré des favoris",
-noSelection:"Sélectionne au moins un ingrédient.",
-count:"recettes trouvées"
-},
-en:{
-hero:"Your fridge becomes <span>your personal chef</span>",
-intro:"Select your ingredients and discover what you can cook.",
-ingredient:"🥑 What ingredients do you have?",
-sub:"Select the ingredients available at home.",
-search:"✨ Find my recipes",reset:"Reset",
-results:"🍽️ Recipes for you",favorites:"♡ Favorites",
-all:"All diets",veg:"Vegetarian",vegan:"Vegan",
-match:"Best match",time:"Fastest",
-cook:" min · cooking",details:"View recipe",
-empty:"No recipes found. Try different ingredients!",
-ingredients:"Ingredients",steps:"Instructions",close:"Close",
-saved:"Added to favorites",removed:"Removed from favorites",
-noSelection:"Select at least one ingredient.",
-count:"recipes found"
-},
-es:{
-hero:"Tu nevera se convierte en <span>tu chef personal</span>",
-intro:"Selecciona tus ingredientes y descubre qué puedes cocinar.",
-ingredient:"🥑 ¿Qué ingredientes tienes?",
-sub:"Selecciona los ingredientes disponibles en casa.",
-search:"✨ Buscar recetas",reset:"Reiniciar",
-results:"🍽️ Recetas para ti",favorites:"♡ Favoritos",
-all:"Todas las dietas",veg:"Vegetariano",vegan:"Vegano",
-match:"Mejor coincidencia",time:"Más rápido",
-cook:" min · cocción",details:"Ver receta",
-empty:"No hay recetas. ¡Prueba otros ingredientes!",
-ingredients:"Ingredientes",steps:"Preparación",close:"Cerrar",
-saved:"Añadido a favoritos",removed:"Eliminado de favoritos",
-noSelection:"Selecciona al menos un ingrediente.",
-count:"recetas encontradas"
-}
+fr:{eyebrow:"VOTRE CUISINE INTELLIGENTE",heroTitle:"Cuisinez mieux.<br><span>Gaspillez moins.</span>",heroText:"Transformez les ingrédients que vous avez en délicieuses idées. Planifiez votre semaine et organisez votre cuisine.",explore:"Découvrir les recettes ↗",tag:"DÉCOUVERTE INTELLIGENTE",cardTitle:"La bonne cuisine commence ici.",cardText:"Des ingrédients simples. Des repas inspirants. Moins de gaspillage.",lang:"Langues disponibles",tools:"Outils de cuisine",cost:"Coût de départ",discover:"Découvrir",planner:"Menus",shopping:"Courses",favorites:"Favoris",find:"Trouvez votre prochaine recette préférée",sub:"Des recettes adaptées à votre quotidien et à vos ingrédients.",search:"Rechercher recettes ou ingrédients…",all:"Tous les régimes",veg:"Végétarien",vegan:"Végétalien",match:"Meilleure correspondance",quick:"Plus rapide d'abord",week:"Votre menu de la semaine",weekSub:"Composez une semaine qui vous ressemble.",save:"Enregistrer",shoppingTitle:"Liste de courses",shoppingSub:"Tout ce dont vous avez besoin au même endroit.",addPlaceholder:"Ajouter un ingrédient…",add:"Ajouter",favTitle:"Vos favoris",favSub:"Vos recettes enregistrées.",signin:"Connexion",signout:"Déconnexion",details:"Voir la recette",favorite:"♡ Favori",remove:"Retirer",saved:"Enregistré",needAuth:"Connectez-vous pour synchroniser vos données.",empty:"Aucun résultat pour le moment.",minutes:"min",servings:"portions",ingredients:"Ingrédients",steps:"Préparation",monday:"Lundi",tuesday:"Mardi",wednesday:"Mercredi",thursday:"Jeudi",friday:"Vendredi",saturday:"Samedi",sunday:"Dimanche"},
+es:{eyebrow:"TU COCINA INTELIGENTE",heroTitle:"Cocina mejor.<br><span>Desperdicia menos.</span>",heroText:"Convierte tus ingredientes en ideas deliciosas. Planifica tu semana y organiza tu cocina.",explore:"Explorar recetas ↗",tag:"DESCUBRIMIENTO INTELIGENTE",cardTitle:"La buena comida empieza aquí.",cardText:"Ingredientes sencillos. Comidas inspiradoras. Menos desperdicio.",lang:"Idiomas disponibles",tools:"Herramientas de cocina",cost:"Coste inicial",discover:"Descubrir",planner:"Plan semanal",shopping:"Compra",favorites:"Favoritos",find:"Encuentra tu próxima receta favorita",sub:"Recetas para tu día a día y tus ingredientes.",search:"Buscar recetas o ingredientes…",all:"Todas las dietas",veg:"Vegetariana",vegan:"Vegana",match:"Mejor coincidencia",quick:"Más rápidas primero",week:"Tu menú semanal",weekSub:"Organiza una semana a tu medida.",save:"Guardar",shoppingTitle:"Lista de la compra",shoppingSub:"Todo lo que necesitas en un solo lugar.",addPlaceholder:"Añadir ingrediente…",add:"Añadir",favTitle:"Tus favoritos",favSub:"Tu inspiración guardada.",signin:"Iniciar sesión",signout:"Cerrar sesión",details:"Ver receta",favorite:"♡ Favorito",remove:"Quitar",saved:"Guardado",needAuth:"Inicia sesión para sincronizar tus datos.",empty:"No hay resultados.",minutes:"min",servings:"porciones",ingredients:"Ingredientes",steps:"Preparación",monday:"Lunes",tuesday:"Martes",wednesday:"Miércoles",thursday:"Jueves",friday:"Viernes",saturday:"Sábado",sunday:"Domingo"}
 };
-
-const items = [
-["tomato","🍅","Tomate","Tomato","Tomate"],
-["egg","🥚","Œuf","Egg","Huevo"],
-["cheese","🧀","Fromage","Cheese","Queso"],
-["pasta","🍝","Pâtes","Pasta","Pasta"],
-["rice","🍚","Riz","Rice","Arroz"],
-["chicken","🍗","Poulet","Chicken","Pollo"],
-["onion","🧅","Oignon","Onion","Cebolla"],
-["potato","🥔","Pomme de terre","Potato","Patata"],
-["carrot","🥕","Carotte","Carrot","Zanahoria"],
-["avocado","🥑","Avocat","Avocado","Aguacate"],
-["milk","🥛","Lait","Milk","Leche"],
-["spinach","🥬","Épinards","Spinach","Espinacas"]
+const en={eyebrow:"YOUR SMART KITCHEN",heroTitle:"Cook better.<br><span>Waste less.</span>",heroText:"Turn the ingredients you already have into delicious ideas. Plan your week and keep your kitchen organized.",explore:"Explore recipes ↗",tag:"SMART RECIPE DISCOVERY",cardTitle:"Good food starts here.",cardText:"Simple ingredients. Inspiring meals. Less waste.",lang:"Languages available",tools:"Kitchen tools",cost:"Starting cost",discover:"Discover",planner:"Meal planner",shopping:"Shopping list",favorites:"Favorites",find:"Find your next favorite",sub:"Recipes for real life, made with what you have.",search:"Search recipes or ingredients…",all:"All diets",veg:"Vegetarian",vegan:"Vegan",match:"Best match",quick:"Quickest first",week:"Your weekly plan",weekSub:"Build a week that works for you.",save:"Save plan",shoppingTitle:"Shopping list",shoppingSub:"Everything you need, all in one place.",addPlaceholder:"Add an ingredient…",add:"Add",favTitle:"Your favorites",favSub:"Your saved inspiration.",signin:"Sign in",signout:"Sign out",details:"View recipe",favorite:"♡ Favorite",remove:"Remove",saved:"Saved",needAuth:"Sign in to sync your data.",empty:"No results yet.",minutes:"min",servings:"servings",ingredients:"Ingredients",steps:"Method",monday:"Monday",tuesday:"Tuesday",wednesday:"Wednesday",thursday:"Thursday",friday:"Friday",saturday:"Saturday",sunday:"Sunday"};
+let lang=localStorage.getItem("mg_lang")||"en",user=null,recipes=[
+{id:"r1",name:"Creamy lemon pasta",emoji:"🍝",time:20,diet:"vegetarian",desc:"Bright lemon, parmesan and silky sauce.",ingredients:["Pasta","Lemon","Parmesan","Cream","Black pepper"],steps:["Cook pasta in salted water.","Warm cream with lemon zest and juice.","Toss pasta with sauce and parmesan."]},
+{id:"r2",name:"Avocado chickpea bowl",emoji:"🥑",time:15,diet:"vegan",desc:"Fresh, filling and full of plant protein.",ingredients:["Chickpeas","Avocado","Cucumber","Tomato","Lime"],steps:["Rinse chickpeas.","Slice vegetables and avocado.","Combine with lime juice and seasoning."]},
+{id:"r3",name:"Golden veggie curry",emoji:"🍛",time:30,diet:"vegan",desc:"A comforting curry with coconut and spices.",ingredients:["Chickpeas","Coconut milk","Spinach","Curry powder","Rice"],steps:["Cook rice.","Simmer chickpeas with coconut milk and curry.","Add spinach and serve."]},
+{id:"r4",name:"Tomato bruschetta",emoji:"🍅",time:10,diet:"vegan",desc:"Crisp toast with juicy tomatoes and basil.",ingredients:["Bread","Tomatoes","Basil","Olive oil","Garlic"],steps:["Toast bread.","Dice tomatoes and mix with basil and oil.","Rub toast with garlic and top with tomatoes."]},
+{id:"r5",name:"Mushroom risotto",emoji:"🍄",time:35,diet:"vegetarian",desc:"Creamy rice with mushrooms and herbs.",ingredients:["Arborio rice","Mushrooms","Onion","Vegetable stock","Parmesan"],steps:["Soften onion and mushrooms.","Add rice and gradually stir in warm stock.","Finish with parmesan."]},
+{id:"r6",name:"Berry breakfast oats",emoji:"🫐",time:5,diet:"vegan",desc:"A quick breakfast with fruit and seeds.",ingredients:["Oats","Oat milk","Berries","Chia seeds","Maple syrup"],steps:["Mix oats and oat milk.","Top with berries and chia.","Sweeten to taste."]},
+{id:"r7",name:"Greek-style salad",emoji:"🥗",time:12,diet:"vegetarian",desc:"Crunchy cucumber, tomato, olives and feta.",ingredients:["Cucumber","Tomatoes","Feta","Olives","Oregano"],steps:["Chop vegetables.","Add feta and olives.","Dress with olive oil and oregano."]},
+{id:"r8",name:"Peanut sesame noodles",emoji:"🍜",time:18,diet:"vegan",desc:"Noodles coated in a savory peanut sauce.",ingredients:["Noodles","Peanut butter","Soy sauce","Lime","Carrot"],steps:["Cook noodles.","Whisk peanut butter, soy and lime.","Toss with noodles and carrot."]},
+{id:"r9",name:"Spinach cheese omelette",emoji:"🍳",time:10,diet:"vegetarian",desc:"A simple protein-rich meal in minutes.",ingredients:["Eggs","Spinach","Cheese","Milk","Pepper"],steps:["Beat eggs with milk.","Wilt spinach in a pan.","Add eggs and cheese; cook until set."]}
 ];
-
-const recipes = [
-{id:1,emoji:"🍝",name:["Pâtes à la tomate","Tomato pasta","Pasta con tomate"],desc:["Un plat simple et savoureux.","A simple and tasty dish.","Un plato sencillo y sabroso."],ing:["pasta","tomato","onion"],time:20,diet:"vegan",steps:["Faire cuire les pâtes.","Faire revenir l'oignon et la tomate.","Mélanger et servir."],stepsEn:["Cook the pasta.","Fry the onion and tomato.","Mix and serve."],stepsEs:["Cocina la pasta.","Sofríe la cebolla y el tomate.","Mezcla y sirve."]},
-{id:2,emoji:"🍳",name:["Omelette au fromage","Cheese omelette","Tortilla de queso"],desc:["Rapide et riche en protéines.","Quick and protein-rich.","Rápida y rica en proteínas."],ing:["egg","cheese","milk"],time:10,diet:"vegetarian",steps:["Battre les œufs avec le lait.","Ajouter le fromage.","Cuire à la poêle."],stepsEn:["Beat eggs with milk.","Add the cheese.","Cook in a pan."],stepsEs:["Bate los huevos con leche.","Añade el queso.","Cocina en una sartén."]},
-{id:3,emoji:"🍚",name:["Riz aux légumes","Vegetable rice","Arroz con verduras"],desc:["Un repas équilibré et économique.","A balanced and affordable meal.","Una comida equilibrada y económica."],ing:["rice","carrot","onion","tomato"],time:25,diet:"vegan",steps:["Faire cuire le riz.","Couper les légumes.","Faire revenir les légumes et ajouter le riz."],stepsEn:["Cook the rice.","Chop the vegetables.","Fry vegetables and add rice."],stepsEs:["Cocina el arroz.","Corta las verduras.","Saltea las verduras y añade el arroz."]},
-{id:4,emoji:"🥗",name:["Salade avocat tomate","Avocado tomato salad","Ensalada de aguacate"],desc:["Fraîche et prête en quelques minutes.","Fresh and ready in minutes.","Fresca y lista en minutos."],ing:["avocado","tomato","onion"],time:8,diet:"vegan",steps:["Couper l'avocat et la tomate.","Ajouter l'oignon.","Assaisonner selon tes goûts."],stepsEn:["Cut avocado and tomato.","Add onion.","Season to taste."],stepsEs:["Corta el aguacate y el tomate.","Añade la cebolla.","Aliña al gusto."]},
-{id:5,emoji:"🍗",name:["Poulet aux pommes de terre","Chicken and potatoes","Pollo con patatas"],desc:["Un classique facile à préparer.","An easy classic meal.","Un clásico fácil de preparar."],ing:["chicken","potato","onion"],time:40,diet:"",steps:["Couper les pommes de terre.","Assaisonner le poulet.","Cuire au four jusqu'à cuisson complète."],stepsEn:["Cut the potatoes.","Season the chicken.","Bake until fully cooked."],stepsEs:["Corta las patatas.","Sazona el pollo.","Hornea hasta que esté completamente cocido."]},
-{id:6,emoji:"🥬",name:["Épinards à la crème","Creamy spinach","Espinacas cremosas"],desc:["Une recette douce et réconfortante.","A creamy and comforting recipe.","Una receta cremosa y reconfortante."],ing:["spinach","milk","cheese"],time:15,diet:"vegetarian",steps:["Faire chauffer les épinards.","Ajouter le lait.","Ajouter le fromage et mélanger."],stepsEn:["Heat the spinach.","Add the milk.","Add cheese and stir."],stepsEs:["Calienta las espinacas.","Añade la leche.","Añade el queso y mezcla."]},
-{id:7,emoji:"🥔",name:["Galettes de pommes de terre","Potato pancakes","Tortitas de patata"],desc:["Dorées et croustillantes.","Golden and crispy.","Doradas y crujientes."],ing:["potato","egg","onion"],time:25,diet:"vegetarian",steps:["Râper les pommes de terre.","Ajouter l'œuf et l'oignon.","Former des galettes et cuire à la poêle."],stepsEn:["Grate the potatoes.","Add egg and onion.","Shape and fry in a pan."],stepsEs:["Ralla las patatas.","Añade el huevo y la cebolla.","Forma tortitas y fríe en una sartén."]},
-{id:8,emoji:"🍝",name:["Pâtes aux épinards","Spinach pasta","Pasta con espinacas"],desc:["Un repas simple et rapide.","A simple and quick meal.","Una comida sencilla y rápida."],ing:["pasta","spinach","cheese"],time:18,diet:"vegetarian",steps:["Cuire les pâtes.","Faire cuire les épinards.","Mélanger avec le fromage."],stepsEn:["Cook the pasta.","Cook the spinach.","Mix with cheese."],stepsEs:["Cocina la pasta.","Cocina las espinacas.","Mezcla con el queso."]},
-{id:9,emoji:"🥕",name:["Soupe de légumes","Vegetable soup","Sopa de verduras"],desc:["Une soupe légère et économique.","A light and affordable soup.","Una sopa ligera y económica."],ing:["carrot","potato","onion"],time:30,diet:"vegan",steps:["Couper les légumes.","Les faire cuire dans l'eau.","Mixer jusqu'à obtenir une soupe."],stepsEn:["Chop the vegetables.","Cook them in water.","Blend until smooth."],stepsEs:["Corta las verduras.","Cuécelas en agua.","Tritura hasta obtener una sopa."]}
-];
-
-let lang="fr";
-let selected=[];
-let favorites=JSON.parse(localStorage.getItem("mealgen-favorites")||"[]");
-let showingFavorites=false;
-const $=id=>document.getElementById(id);
-const t=()=>translations[lang];
-
-function renderLanguage(){
-  document.documentElement.lang=lang;
-  $("heroTitle").innerHTML=t().hero;
-  $("heroText").textContent=t().intro;
-  $("ingredientTitle").textContent=t().ingredient;
-  $("ingredientSub").textContent=t().sub;
-  $("searchBtn").textContent=t().search;
-  $("resetBtn").textContent=t().reset;
-  $("resultsTitle").textContent=t().results;
-  $("favoritesBtn").textContent=t().favorites;
-  $("diet").options[0].textContent=t().all;
-  $("diet").options[1].textContent=t().veg;
-  $("diet").options[2].textContent=t().vegan;
-  $("sort").options[0].textContent=t().match;
-  $("sort").options[1].textContent=t().time;
-  renderIngredients();
-  renderRecipes();
-}
-
-function renderIngredients(){
-  $("ingredients").innerHTML=items.map(item=>`
-    <button class="ingredient ${selected.includes(item[0])?"active":""}" data-id="${item[0]}">
-      ${item[1]} ${item[lang==="fr"?2:lang==="en"?3:4]}
-    </button>`).join("");
-  document.querySelectorAll(".ingredient").forEach(button=>{
-    button.addEventListener("click",()=>{
-      const id=button.dataset.id;
-      selected=selected.includes(id)?selected.filter(x=>x!==id):[...selected,id];
-      renderIngredients();
-    });
-  });
-}
-
-function renderRecipes(){
-  let list=recipes.map(r=>({...r,score:r.ing.filter(i=>selected.includes(i)).length}));
-  if(showingFavorites) list=list.filter(r=>favorites.includes(r.id));
-  else if(selected.length) list=list.filter(r=>r.score>0);
-  else list=[];
-  const diet=$("diet").value;
-  if(diet==="vegan") list=list.filter(r=>r.diet==="vegan");
-  if(diet==="vegetarian") list=list.filter(r=>["vegan","vegetarian"].includes(r.diet));
-  if($("sort").value==="time") list.sort((a,b)=>a.time-b.time);
-  else list.sort((a,b)=>b.score-a.score);
-  $("results").innerHTML=list.length?list.map(r=>`
-    <article class="recipe">
-      <div class="food">${r.emoji}</div>
-      <div class="recipe-content">
-        <h3>${r.name[lang==="fr"?0:lang==="en"?1:2]}</h3>
-        <p>${r.desc[lang==="fr"?0:lang==="en"?1:2]}</p>
-        <div class="meta">⏱️ ${r.time}${t().cook} · ${r.score}/${r.ing.length}</div>
-        <div class="recipe-actions">
-          <button class="primary details" data-id="${r.id}">${t().details}</button>
-          <button class="secondary favorite" data-id="${r.id}">${favorites.includes(r.id)?"♥":"♡"}</button>
-        </div>
-      </div>
-    </article>`).join(""):`<div class="empty">${t().empty}</div>`;
-  document.querySelectorAll(".details").forEach(b=>b.onclick=()=>openRecipe(+b.dataset.id));
-  document.querySelectorAll(".favorite").forEach(b=>b.onclick=()=>toggleFavorite(+b.dataset.id));
-}
-
-function toggleFavorite(id){
-  favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
-  localStorage.setItem("mealgen-favorites",JSON.stringify(favorites));
-  renderRecipes();
-}
-
-function openRecipe(id){
-  const r=recipes.find(x=>x.id===id);
-  const ingredients=r.ing.map(id=>items.find(x=>x[0]===id)[lang==="fr"?2:lang==="en"?3:4]);
-  const steps=lang==="fr"?r.steps:lang==="en"?r.stepsEn:r.stepsEs;
-  $("modalContent").innerHTML=`
-    <h2>${r.emoji} ${r.name[lang==="fr"?0:lang==="en"?1:2]}</h2>
-    <p>${r.desc[lang==="fr"?0:lang==="en"?1:2]}</p>
-    <h3>${t().ingredients}</h3>
-    <ul>${ingredients.map(x=>`<li>${x}</li>`).join("")}</ul>
-    <h3>${t().steps}</h3>
-    <ol>${steps.map(x=>`<li>${x}</li>`).join("")}</ol>
-    <p>⏱️ ${r.time}${t().cook}</p>`;
-  $("modal").classList.add("show");
-}
-
-$("closeModal").onclick=()=>$("modal").classList.remove("show");
-$("modal").onclick=e=>{if(e.target===$("modal"))$("modal").classList.remove("show")};
-$("searchBtn").onclick=()=>{
-  if(!selected.length){alert(t().noSelection);return}
-  showingFavorites=false;
-  renderRecipes();
-};
-$("resetBtn").onclick=()=>{
-  selected=[];showingFavorites=false;
-  $("diet").value="all";$("sort").value="match";
-  renderIngredients();renderRecipes();
-};
-$("favoritesBtn").onclick=()=>{
-  showingFavorites=!showingFavorites;
-  renderRecipes();
-};
-$("diet").onchange=renderRecipes;
-$("sort").onchange=renderRecipes;
-$("language").onchange=e=>{lang=e.target.value;renderLanguage()};
-renderLanguage();
+const $=id=>document.getElementById(id), t=k=>(translations[lang]||en)[k]||en[k]||k;
+function initLang(){ $("language").innerHTML=languages.map(([c,n])=>`<option value="${c}">${n}</option>`).join("");$("language").value=languages.some(x=>x[0]===lang)?lang:"en";lang=$("language").value;applyLang();}
+function applyLang(){document.documentElement.lang=lang;$("eyebrow").textContent=t("eyebrow");$("heroTitle").innerHTML=t("heroTitle");$("heroText").textContent=t("heroText");$("exploreBtn").textContent=t("explore");$("heroTag").textContent=t("tag");$("heroCardTitle").textContent=t("cardTitle");$("heroCardText").textContent=t("cardText");$("statLang").textContent=t("lang");$("statTools").textContent=t("tools");$("statCost").textContent=t("cost");$("tabRecipes").textContent=t("discover");$("tabPlanner").textContent=t("planner");$("tabShopping").textContent=t("shopping");$("tabFavorites").textContent=t("favorites");$("recipesTitle").textContent=t("find");$("recipesSubtitle").textContent=t("sub");$("search").placeholder=t("search");$("diet").options[0].text=t("all");$("diet").options[1].text=t("veg");$("diet").options[2].text=t("vegan");$("sort").options[0].text=t("match");$("sort").options[1].text=t("quick");$("plannerTitle").textContent=t("week");$("plannerSubtitle").textContent=t("weekSub");$("savePlan").textContent=t("save");$("weekLabel").textContent=t("week").toUpperCase();$("shoppingTitle").textContent=t("shoppingTitle");$("shoppingSubtitle").textContent=t("shoppingSub");$("newItem").placeholder=t("addPlaceholder");$("addItem").textContent=t("add");$("saveShopping").textContent=t("save");$("favoritesTitle").textContent=t("favTitle");$("favoritesSubtitle").textContent=t("favSub");$("accountBtn").textContent=user?t("signout"):t("signin");renderRecipes();renderPlan();renderShopping();renderFavorites();}
+function recipeCard(r){return `<article class="recipe"><div class="food">${r.emoji}</div><div class="recipebody"><h3>${esc(r.name)}</h3><p>${esc(r.desc)}</p><div class="meta"><span>◷ ${r.time} ${t("minutes")}</span><span>${r.diet}</span></div><div class="actions"><button class="fav" onclick="toggleFavorite('${r.id}')">${t("favorite")}</button><button class="details" onclick="showRecipe('${r.id}')">${t("details")}</button></div></div></article>`}
+function renderRecipes(){let q=$("search").value.toLowerCase(),d=$("diet").value,arr=recipes.filter(r=>(d==="all"||r.diet===d)&&(`${r.name} ${r.desc} ${r.ingredients.join(" ")}`).toLowerCase().includes(q));if($("sort").value==="time")arr.sort((a,b)=>a.time-b.time);$("recipeGrid").innerHTML=arr.length?arr.map(recipeCard).join(""):`<div class="panel">${t("empty")}</div>`;$("recipeCount").textContent=arr.length+" recipes";}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function localFavs(){return JSON.parse(localStorage.getItem("mg_favs")||"[]")}
+async function toggleFavorite(id){let f=localFavs();if(f.includes(id))f=f.filter(x=>x!==id);else f.push(id);localStorage.setItem("mg_favs",JSON.stringify(f));if(db&&user){let r=recipes.find(x=>x.id===id);if(f.includes(id)){await db.from("favorites").upsert({user_id:user.id,recipe_id:id,recipe_name:r.name,recipe_data:r},{onConflict:"user_id,recipe_id"});}else{await db.from("favorites").delete().eq("user_id",user.id).eq("recipe_id",id);}}renderFavorites();}
+function renderFavorites(){let f=localFavs();$("favoriteGrid").innerHTML=f.length?recipes.filter(r=>f.includes(r.id)).map(recipeCard).join(""):`<div class="panel muted">${t("empty")}</div>`;}
+function showRecipe(id){let r=recipes.find(x=>x.id===id);$("modalRoot").innerHTML=`<div class="modalback" onclick="if(event.target===this)this.innerHTML=''"><div class="modal"><div style="font-size:54px">${r.emoji}</div><h2>${esc(r.name)}</h2><p class="muted">${esc(r.desc)} · ${r.time} ${t("minutes")}</p><h3>${t("ingredients")}</h3><ul>${r.ingredients.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><h3>${t("steps")}</h3><ol>${r.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol><div class="actions"><button class="fav" onclick="toggleFavorite('${id}')">${t("favorite")}</button><button class="primary" onclick="addRecipeToPlan('${id}');document.getElementById('modalRoot').innerHTML=''">+ ${t("planner")}</button></div><button class="ghost" style="width:100%;margin-top:10px" onclick="document.getElementById('modalRoot').innerHTML=''">Close</button></div></div>`;}
+const days=["monday","tuesday","wednesday","thursday","friday","saturday","sunday"];let plan=JSON.parse(localStorage.getItem("mg_plan")||"{}"),shopping=JSON.parse(localStorage.getItem("mg_shop")||"[]");
+function renderPlan(){if(!$("weekStart").value){let d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));$("weekStart").value=d.toISOString().slice(0,10)}$("planDays").innerHTML=days.map((day,i)=>`<label class="stack"><span class="small">${t(day)}</span><select class="field" data-day="${day}"><option value="">—</option>${recipes.map(r=>`<option value="${r.id}" ${plan[day]===r.id?"selected":""}>${esc(r.name)}</option>`).join("")}</select></label>`).join("");$("planDays").querySelectorAll("select").forEach(s=>s.onchange=()=>{plan[s.dataset.day]=s.value;localStorage.setItem("mg_plan",JSON.stringify(plan));});}
+function addRecipeToPlan(id){let day=days.find(d=>!plan[d])||days[0];plan[day]=id;localStorage.setItem("mg_plan",JSON.stringify(plan));renderPlan();switchTab("planner");}
+async function savePlan(){if(!db||!user){$("planStatus").textContent=t("needAuth");return}let {error}=await db.from("meal_plans").upsert({user_id:user.id,week_start:$("weekStart").value,meals:plan,updated_at:new Date().toISOString()},{onConflict:"user_id,week_start"});$("planStatus").textContent=error?error.message:t("saved");}
+function renderShopping(){$("shoppingItems").innerHTML=shopping.length?shopping.map((x,i)=>`<div class="listitem"><label><input type="checkbox" ${x.done?"checked":""} onchange="shopping[${i}].done=this.checked;persistShop()"> ${esc(x.name)}</label><button class="ghost" onclick="shopping.splice(${i},1);persistShop()">${t("remove")}</button></div>`).join(""):`<p class="muted">${t("empty")}</p>`;}
+function persistShop(){localStorage.setItem("mg_shop",JSON.stringify(shopping));renderShopping();}
+$("addItem").onclick=()=>{let v=$("newItem").value.trim();if(v){shopping.push({name:v,done:false});$("newItem").value="";persistShop();}};
+$("newItem").addEventListener("keydown",e=>{if(e.key==="Enter")$("addItem").click()});
+async function saveShopping(){if(!db||!user){$("shoppingStatus").textContent=t("needAuth");return}let {error}=await db.from("shopping_lists").insert({user_id:user.id,title:"My shopping list",items:shopping});$("shoppingStatus").textContent=error?error.message:t("saved");}
+function switchTab(tab){["recipes","planner","shopping","favorites"].forEach(x=>$(x+"View").classList.toggle("hidden",x!==tab));document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));$("exploreBtn").onclick=()=>switchTab("recipes");$("search").oninput=renderRecipes;$("diet").onchange=renderRecipes;$("sort").onchange=renderRecipes;$("language").onchange=()=>{lang=$("language").value;localStorage.setItem("mg_lang",lang);applyLang();};
+$("savePlan").onclick=savePlan;$("saveShopping").onclick=saveShopping;
+function authModal(){if(user){db?.auth.signOut();user=null;$("accountBtn").textContent=t("signin");return;}if(!db){$("modalRoot").innerHTML=`<div class="modalback" onclick="if(event.target===this)this.innerHTML=''"><div class="modal"><h2>Connect Supabase</h2><p class="muted">Add your Project URL and Publishable key in the code to activate accounts and cloud sync. Your site still works locally until then.</p><button class="primary" onclick="document.getElementById('modalRoot').innerHTML=''">OK</button></div></div>`;return;}
+$("modalRoot").innerHTML=`<div class="modalback" onclick="if(event.target===this)this.innerHTML=''"><div class="modal"><h2>MealGen AI account</h2><label class="small">Email</label><input class="field" id="authEmail" type="email" placeholder="you@example.com"><label class="small">Password</label><input class="field" id="authPass" type="password" placeholder="At least 6 characters"><div class="actions"><button class="primary" onclick="doAuth('in')">Sign in</button><button class="ghost" onclick="doAuth('up')">Create account</button></div><p class="small" id="authMsg"></p></div></div>`;}
+async function doAuth(mode){let email=$("authEmail").value,password=$("authPass").value;let res=mode==="up"?await db.auth.signUp({email,password}):await db.auth.signInWithPassword({email,password});$("authMsg").textContent=res.error?res.error.message:"Check your email if confirmation is required.";if(!res.error&&mode==="in")$("modalRoot").innerHTML="";}
+$("accountBtn").onclick=authModal;
+if(db){db.auth.getSession().then(({data})=>{user=data.session?.user||null;applyLang()});db.auth.onAuthStateChange((_e,s)=>{user=s?.user||null;$("accountBtn").textContent=user?t("signout"):t("signin")});}
+initLang();
 </script>
-</body>
-</html>
+</body></html>
