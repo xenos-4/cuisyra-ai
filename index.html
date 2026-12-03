@@ -20,7 +20,7 @@ header{position:sticky;top:0;z-index:5;background:#0d130feF;backdrop-filter:blur
 .section{padding:18px 0 45px}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:18px}.sectionhead h2{font-size:26px;letter-spacing:-.8px;margin:0}.sectionhead p{color:var(--muted);margin:4px 0 0}
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:17px}.field{background:#101812;border:1px solid var(--line);border-radius:13px;padding:11px 13px;color:var(--text);min-width:0}.tools .field{flex:1;min-width:180px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.recipe{border:1px solid var(--line);background:linear-gradient(180deg,#1a261e,#131b16);border-radius:20px;overflow:hidden;transition:.2s}.recipe:hover{transform:translateY(-3px);border-color:#5a805f}.food{height:155px;display:grid;place-items:center;font-size:68px;background:radial-gradient(circle at 50% 45%,#425b3c,#1b2b20 68%)}.recipebody{padding:16px}.recipebody h3{margin:0 0 7px;font-size:18px}.recipebody p{margin:0;color:var(--muted);font-size:13px;min-height:40px}.meta{display:flex;gap:12px;color:#c0cbbf;font-size:12px;margin:13px 0}.actions{display:flex;gap:8px}.actions button{flex:1;padding:9px;border-radius:11px}.fav{background:#29372d;color:var(--green)}.details{background:#26382b;color:var(--text)}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:12px 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:15px}.stack{display:flex;flex-direction:column;gap:10px}.row{display:flex;gap:9px;align-items:center}.row>*{min-width:0}.row .field{flex:1}.listitem{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.listitem:last-child{border:0}.muted{color:var(--muted)}.hidden{display:none!important}.notice{padding:12px 14px;border-radius:13px;background:#a7e2a21a;border:1px solid #a7e2a244;color:#d7f0d2;margin:12px 0}.error{background:#ff8b8b18;border-color:#ff8b8b55;color:#ffc1c1}
-footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:12px}.modalback{position:fixed;inset:0;background:#000a;z-index:20;display:grid;place-items:center;padding:18px}.modal{width:min(480px,100%);background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:23px}.modal h2{margin-top:0}.modal input{width:100%;margin:7px 0 12px}.modal .actions{margin-top:12px}.badge{display:inline-block;border:1px solid #55775a;color:var(--green);border-radius:99px;padding:4px 9px;font-size:11px}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:12px}.modalback{position:fixed;inset:0;background:#000a;z-index:20;display:grid;place-items:center;padding:18px}.modal{width:min(480px,100%);background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:23px}.modal h2{margin-top:0}.modal input,.modal select,.modal textarea{width:100%;margin:7px 0 12px}.modal textarea{min-height:84px;resize:vertical}.modal .actions{margin-top:12px}.profile-head{display:flex;align-items:center;gap:14px;margin:12px 0 20px}.avatar{width:58px;height:58px;border-radius:20px;background:linear-gradient(145deg,#b7efac,#4b9e62);display:grid;place-items:center;color:#102016;font-size:23px;font-weight:900}.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.generator-box{border:1px solid #3b5740;background:linear-gradient(145deg,#1d3022,#141d17);border-radius:22px;padding:20px;margin:18px 0}.generator-box .field{width:100%}.generator-results{margin-top:16px}.profile-label{display:block;color:var(--muted);font-size:12px;margin-top:8px}@media(max-width:520px){.profile-grid{grid-template-columns:1fr}}.badge{display:inline-block;border:1px solid #55775a;color:var(--green);border-radius:99px;padding:4px 9px;font-size:11px}
 @media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:35px}.hero-card{min-height:220px}.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:11px}.nav{height:66px}.brand{font-size:17px}.hide-mobile{display:none}}
 @media(max-width:520px){.wrap{padding:0 15px}.grid{grid-template-columns:1fr}.food{height:145px}.hero h1{letter-spacing:-2px}.sectionhead h2{font-size:23px}.stats{grid-template-columns:repeat(3,1fr)}.stat b{font-size:18px}.select{max-width:135px}}
 </style>
@@ -36,7 +36,17 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);f
  <div class="hero-card"><span class="tag" id="heroTag">SMART RECIPE DISCOVERY</span><h2 id="heroCardTitle">Good food starts here.</h2><p id="heroCardText">Simple ingredients. Inspiring meals. Less waste.</p></div>
 </section>
 <div class="stats"><div class="stat"><b>40</b><span id="statLang">Languages available</span></div><div class="stat"><b>3</b><span id="statTools">Kitchen tools</span></div><div class="stat"><b>0 €</b><span id="statCost">Starting cost</span></div></div>
-<nav class="tabs" aria-label="Main navigation"><button class="tab active" data-tab="recipes" id="tabRecipes">Discover</button><button class="tab" data-tab="planner" id="tabPlanner">Meal planner</button><button class="tab" data-tab="shopping" id="tabShopping">Shopping list</button><button class="tab" data-tab="favorites" id="tabFavorites">Favorites</button></nav>
+<nav class="tabs" aria-label="Main navigation"><button class="tab" data-tab="generator" id="tabGenerator">Create</button><button class="tab active" data-tab="recipes" id="tabRecipes">Discover</button><button class="tab" data-tab="planner" id="tabPlanner">Meal planner</button><button class="tab" data-tab="shopping" id="tabShopping">Shopping list</button><button class="tab" data-tab="favorites" id="tabFavorites">Favorites</button></nav>
+<section id="generatorView" class="section hidden">
+ <div class="sectionhead"><div><h2>Build a recipe from your ingredients</h2><p>Tell MealGen what you have. The free recipe finder will match your ingredients to recipes.</p></div></div>
+ <div class="generator-box">
+  <label class="small" for="ingredientInput">YOUR INGREDIENTS</label>
+  <input class="field" id="ingredientInput" placeholder="e.g. eggs, tomatoes, pasta, cheese">
+  <div class="row" style="margin-top:12px;flex-wrap:wrap"><select class="field" id="generatorDiet"><option value="all">Any diet</option><option value="vegetarian">Vegetarian</option><option value="vegan">Vegan</option></select><button class="primary" id="generateBtn">Find matching recipes ↗</button></div>
+  <p class="small" style="margin-bottom:0">Free mode: matching is calculated from the recipe library already on this site. It does not call an external AI service.</p>
+ </div>
+ <div id="generatorResults" class="grid generator-results"></div>
+</section>
 <section id="recipesView" class="section">
  <div class="sectionhead"><div><h2 id="recipesTitle">Find your next favorite</h2><p id="recipesSubtitle">Recipes for real life, made with what you have.</p></div><span class="badge" id="recipeCount">9 recipes</span></div>
  <div class="tools"><input class="field" id="search" placeholder="Search recipes or ingredients…"><select class="field" id="diet"><option value="all">All diets</option><option value="vegetarian">Vegetarian</option><option value="vegan">Vegan</option></select><select class="field" id="sort"><option value="match">Best match</option><option value="time">Quickest first</option></select></div>
@@ -82,7 +92,7 @@ let lang=localStorage.getItem("mg_lang")||"en",user=null,recipes=[
 ];
 const $=id=>document.getElementById(id), t=k=>(translations[lang]||en)[k]||en[k]||k;
 function initLang(){ $("language").innerHTML=languages.map(([c,n])=>`<option value="${c}">${n}</option>`).join("");$("language").value=languages.some(x=>x[0]===lang)?lang:"en";lang=$("language").value;applyLang();}
-function applyLang(){document.documentElement.lang=lang;$("eyebrow").textContent=t("eyebrow");$("heroTitle").innerHTML=t("heroTitle");$("heroText").textContent=t("heroText");$("exploreBtn").textContent=t("explore");$("heroTag").textContent=t("tag");$("heroCardTitle").textContent=t("cardTitle");$("heroCardText").textContent=t("cardText");$("statLang").textContent=t("lang");$("statTools").textContent=t("tools");$("statCost").textContent=t("cost");$("tabRecipes").textContent=t("discover");$("tabPlanner").textContent=t("planner");$("tabShopping").textContent=t("shopping");$("tabFavorites").textContent=t("favorites");$("recipesTitle").textContent=t("find");$("recipesSubtitle").textContent=t("sub");$("search").placeholder=t("search");$("diet").options[0].text=t("all");$("diet").options[1].text=t("veg");$("diet").options[2].text=t("vegan");$("sort").options[0].text=t("match");$("sort").options[1].text=t("quick");$("plannerTitle").textContent=t("week");$("plannerSubtitle").textContent=t("weekSub");$("savePlan").textContent=t("save");$("weekLabel").textContent=t("week").toUpperCase();$("shoppingTitle").textContent=t("shoppingTitle");$("shoppingSubtitle").textContent=t("shoppingSub");$("newItem").placeholder=t("addPlaceholder");$("addItem").textContent=t("add");$("saveShopping").textContent=t("save");$("favoritesTitle").textContent=t("favTitle");$("favoritesSubtitle").textContent=t("favSub");$("accountBtn").textContent=user?t("signout"):t("signin");renderRecipes();renderPlan();renderShopping();renderFavorites();}
+function applyLang(){document.documentElement.lang=lang;$("eyebrow").textContent=t("eyebrow");$("heroTitle").innerHTML=t("heroTitle");$("heroText").textContent=t("heroText");$("exploreBtn").textContent=t("explore");$("heroTag").textContent=t("tag");$("heroCardTitle").textContent=t("cardTitle");$("heroCardText").textContent=t("cardText");$("statLang").textContent=t("lang");$("statTools").textContent=t("tools");$("statCost").textContent=t("cost");$("tabGenerator").textContent="Create";$("tabRecipes").textContent=t("discover");$("tabPlanner").textContent=t("planner");$("tabShopping").textContent=t("shopping");$("tabFavorites").textContent=t("favorites");$("recipesTitle").textContent=t("find");$("recipesSubtitle").textContent=t("sub");$("search").placeholder=t("search");$("diet").options[0].text=t("all");$("diet").options[1].text=t("veg");$("diet").options[2].text=t("vegan");$("sort").options[0].text=t("match");$("sort").options[1].text=t("quick");$("plannerTitle").textContent=t("week");$("plannerSubtitle").textContent=t("weekSub");$("savePlan").textContent=t("save");$("weekLabel").textContent=t("week").toUpperCase();$("shoppingTitle").textContent=t("shoppingTitle");$("shoppingSubtitle").textContent=t("shoppingSub");$("newItem").placeholder=t("addPlaceholder");$("addItem").textContent=t("add");$("saveShopping").textContent=t("save");$("favoritesTitle").textContent=t("favTitle");$("favoritesSubtitle").textContent=t("favSub");$("accountBtn").textContent=user?t("signout"):t("signin");renderRecipes();renderPlan();renderShopping();renderFavorites();}
 function recipeCard(r){return `<article class="recipe"><div class="food">${r.emoji}</div><div class="recipebody"><h3>${esc(r.name)}</h3><p>${esc(r.desc)}</p><div class="meta"><span>◷ ${r.time} ${t("minutes")}</span><span>${r.diet}</span></div><div class="actions"><button class="fav" onclick="toggleFavorite('${r.id}')">${t("favorite")}</button><button class="details" onclick="showRecipe('${r.id}')">${t("details")}</button></div></div></article>`}
 function renderRecipes(){let q=$("search").value.toLowerCase(),d=$("diet").value,arr=recipes.filter(r=>(d==="all"||r.diet===d)&&(`${r.name} ${r.desc} ${r.ingredients.join(" ")}`).toLowerCase().includes(q));if($("sort").value==="time")arr.sort((a,b)=>a.time-b.time);$("recipeGrid").innerHTML=arr.length?arr.map(recipeCard).join(""):`<div class="panel">${t("empty")}</div>`;$("recipeCount").textContent=arr.length+" recipes";}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
@@ -99,14 +109,65 @@ function persistShop(){localStorage.setItem("mg_shop",JSON.stringify(shopping));
 $("addItem").onclick=()=>{let v=$("newItem").value.trim();if(v){shopping.push({name:v,done:false});$("newItem").value="";persistShop();}};
 $("newItem").addEventListener("keydown",e=>{if(e.key==="Enter")$("addItem").click()});
 async function saveShopping(){if(!db||!user){$("shoppingStatus").textContent=t("needAuth");return}let {error}=await db.from("shopping_lists").insert({user_id:user.id,title:"My shopping list",items:shopping});$("shoppingStatus").textContent=error?error.message:t("saved");}
-function switchTab(tab){["recipes","planner","shopping","favorites"].forEach(x=>$(x+"View").classList.toggle("hidden",x!==tab));document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));}
+function switchTab(tab){["generator","recipes","planner","shopping","favorites"].forEach(x=>$(x+"View").classList.toggle("hidden",x!==tab));document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));}
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));$("exploreBtn").onclick=()=>switchTab("recipes");$("search").oninput=renderRecipes;$("diet").onchange=renderRecipes;$("sort").onchange=renderRecipes;$("language").onchange=()=>{lang=$("language").value;localStorage.setItem("mg_lang",lang);applyLang();};
 $("savePlan").onclick=savePlan;$("saveShopping").onclick=saveShopping;
-function authModal(){if(user){db?.auth.signOut();user=null;$("accountBtn").textContent=t("signin");return;}if(!db){$("modalRoot").innerHTML=`<div class="modalback" onclick="if(event.target===this)this.innerHTML=''"><div class="modal"><h2>Connect Supabase</h2><p class="muted">Add your Project URL and Publishable key in the code to activate accounts and cloud sync. Your site still works locally until then.</p><button class="primary" onclick="document.getElementById('modalRoot').innerHTML=''">OK</button></div></div>`;return;}
-$("modalRoot").innerHTML=`<div class="modalback" onclick="if(event.target===this)this.innerHTML=''"><div class="modal"><h2>MealGen AI account</h2><label class="small">Email</label><input class="field" id="authEmail" type="email" placeholder="you@example.com"><label class="small">Password</label><input class="field" id="authPass" type="password" placeholder="At least 6 characters"><div class="actions"><button class="primary" onclick="doAuth('in')">Sign in</button><button class="ghost" onclick="doAuth('up')">Create account</button></div><p class="small" id="authMsg"></p></div></div>`;}
-async function doAuth(mode){let email=$("authEmail").value,password=$("authPass").value;let res=mode==="up"?await db.auth.signUp({email,password}):await db.auth.signInWithPassword({email,password});$("authMsg").textContent=res.error?res.error.message:"Check your email if confirmation is required.";if(!res.error&&mode==="in")$("modalRoot").innerHTML="";}
-$("accountBtn").onclick=authModal;
-if(db){db.auth.getSession().then(({data})=>{user=data.session?.user||null;applyLang()});db.auth.onAuthStateChange((_e,s)=>{user=s?.user||null;$("accountBtn").textContent=user?t("signout"):t("signin")});}
+function authModal(){
+ if(user){openProfile();return;}
+ if(!db){$("modalRoot").innerHTML=`<div class="modalback" onclick="if(event.target===this)this.innerHTML=''"><div class="modal"><h2>Connect Supabase</h2><p class="muted">Supabase configuration is required for accounts.</p><button class="primary" onclick="document.getElementById('modalRoot').innerHTML=''">OK</button></div></div>`;return;}
+ $("modalRoot").innerHTML=`<div class="modalback" onclick="if(event.target===this)this.innerHTML=''"><div class="modal"><h2>MealGen AI account</h2><label class="small">Email</label><input class="field" id="authEmail" type="email" placeholder="you@example.com"><label class="small">Password</label><input class="field" id="authPass" type="password" placeholder="At least 6 characters"><div class="actions"><button class="primary" onclick="doAuth('in')">Sign in</button><button class="ghost" onclick="doAuth('up')">Create account</button></div><p class="small" id="authMsg"></p></div></div>`;
+}
+async function doAuth(mode){
+ let email=$("authEmail").value.trim(),password=$("authPass").value;
+ if(!email||!password){$("authMsg").textContent="Enter your email and password.";return;}
+ let res=mode==="up"?await db.auth.signUp({email,password,options:{emailRedirectTo:"https://xenos-4.github.io/mealgen-ai/"}}):await db.auth.signInWithPassword({email,password});
+ $("authMsg").textContent=res.error?res.error.message:(mode==="up"?"Account request sent. Check your email to confirm it.":"Signed in successfully.");
+ if(!res.error&&mode==="in"){$("modalRoot").innerHTML="";user=res.data.user;refreshAccountButton();openProfile();}
+}
+function refreshAccountButton(){$("accountBtn").textContent=user?"My profile":t("signin");}
+function profileData(){return user?.user_metadata||{};}
+function openProfile(){
+ if(!user)return;
+ const p=profileData(),email=user.email||"";
+ const display=p.display_name||"",handle=p.username||"",diet=p.diet||"No preference",allergies=p.allergies||"",bioText=p.bio||"";
+ const initials=(display||email||"M").trim().slice(0,1).toUpperCase();
+ $("modalRoot").innerHTML=`<div class="modalback" onclick="if(event.target===this)this.innerHTML=''"><div class="modal" style="max-height:90vh;overflow:auto">
+  <div class="profile-head"><div class="avatar" id="profileAvatar">${esc(initials)}</div><div><h2 style="margin:0">My profile</h2><div class="small">${esc(email)}</div><div class="small">Your personal cooking space</div></div></div>
+  <div class="profile-grid">
+   <label class="profile-label">Display name<input class="field" id="profileName" maxlength="60" value="${esc(display)}" placeholder="Your name"></label>
+   <label class="profile-label">Username<input class="field" id="profileUsername" maxlength="24" value="${esc(handle)}" placeholder="e.g. cooklover"></label>
+  </div>
+  <label class="profile-label">Food preference<select class="field" id="profileDiet"><option ${diet==="No preference"?"selected":""}>No preference</option><option ${diet==="Omnivore"?"selected":""}>Omnivore</option><option ${diet==="Vegetarian"?"selected":""}>Vegetarian</option><option ${diet==="Vegan"?"selected":""}>Vegan</option><option ${diet==="Pescatarian"?"selected":""}>Pescatarian</option></select></label>
+  <label class="profile-label">Allergies / ingredients to avoid<input class="field" id="profileAllergies" maxlength="250" value="${esc(allergies)}" placeholder="e.g. peanuts, lactose"></label>
+  <label class="profile-label">About me<textarea class="field" id="profileBio" maxlength="400" placeholder="Tell us a little about your cooking style…">${esc(bioText)}</textarea></label>
+  <p class="small" id="profileStatus">Profile information is saved securely in your Supabase account.</p>
+  <div class="actions"><button class="primary" onclick="saveProfile()">Save profile</button><button class="ghost" onclick="closeProfile()">Close</button></div>
+  <button class="ghost" style="width:100%;margin-top:10px;border-color:#704343;color:#ffb4b4" onclick="signOutUser()">Sign out</button>
+ </div></div>`;
+}
+async function saveProfile(){
+ const data={display_name:$("profileName").value.trim(),username:$("profileUsername").value.trim().replace(/^@/,""),diet:$("profileDiet").value,allergies:$("profileAllergies").value.trim(),bio:$("profileBio").value.trim()};
+ if(data.username&&!/^[a-zA-Z0-9_.-]{3,24}$/.test(data.username)){$("profileStatus").textContent="Username must be 3–24 characters (letters, numbers, . _ -).";return;}
+ $("profileStatus").textContent="Saving…";
+ const {data:result,error}=await db.auth.updateUser({data});
+ if(error){$("profileStatus").textContent="Could not save: "+error.message;return;}
+ user=result.user;refreshAccountButton();$("profileStatus").textContent="✓ Profile saved to your account.";
+ $("profileAvatar").textContent=(data.display_name||user.email||"M").slice(0,1).toUpperCase();
+}
+function closeProfile(){$("modalRoot").innerHTML="";}
+async function signOutUser(){await db.auth.signOut();user=null;refreshAccountButton();closeProfile();}
+async function generateMatches(){
+ const raw=$("ingredientInput").value.toLowerCase().split(/[,;\n]+/).map(x=>x.trim()).filter(Boolean);
+ const diet=$("generatorDiet").value;
+ const box=$("generatorResults");
+ if(!raw.length){box.innerHTML='<div class="panel muted">Add at least one ingredient to start.</div>';return;}
+ const matches=recipes.map(r=>{const ing=r.ingredients.map(x=>x.toLowerCase());const found=raw.filter(x=>ing.some(y=>y.includes(x)||x.includes(y)));return {...r,score:found.length,matched:found};})
+ .filter(r=>r.score>0&&(diet==="all"||r.diet===diet))
+ .sort((a,b)=>b.score-a.score||a.time-b.time);
+ box.innerHTML=matches.length?matches.map(r=>`<article class="recipe"><div class="food">${r.emoji}</div><div class="recipebody"><h3>${esc(r.name)}</h3><p>${esc(r.desc)}</p><div class="meta"><span>${r.score} matching ingredient(s)</span><span>${r.time} min</span></div><p class="small">Matched: ${r.matched.map(esc).join(", ")}</p><div class="actions"><button class="details" onclick="showRecipe('${r.id}')">View recipe</button><button class="fav" onclick="toggleFavorite('${r.id}')">♡ Favorite</button></div></div></article>`).join(""):'<div class="panel muted">No matching recipe in the current library. Try other ingredients or choose any diet.</div>';
+}
+$("generateBtn").onclick=generateMatches;
+$("ingredientInput").addEventListener("keydown",e=>{if(e.key==="Enter")generateMatches()});
 initLang();
 </script>
 </body></html>
