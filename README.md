@@ -1,2 +1,2 @@
-# mealgen-ai
+# cuisyra-ai
 AI-powered recipe generator
